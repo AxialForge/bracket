@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bracket: the template behind AxialForge&#x27;s self-hosted apps</title>
+<meta name="description" content="Bracket is a free, open-source app template and vendored kit: one core, a Raspberry Pi web server and an Electron desktop app sharing the same pages, look and security model, with zero runtime dependencies.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.2.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Bracket</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Get started</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/bracket">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1>One core. A Pi web server and a desktop app.</h1>
+      <p class="lede">Bracket is the template and kit behind AxialForge's self-hosted apps such as MediaLedger and Linewatch. Start a new app from it and you get the frame, tables, an editable dashboard, accounts and security, settings, system pages, a Pi installer and CI, with zero runtime dependencies for the core and the web server.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/bracket/generate">Use this template</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · Node 22+ · Raspberry Pi and Windows · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="heroicon" src="images/hero-icon.png" alt="Bracket icon">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What every app gets for free</h2>
+    <div class="grid g3">
+<div class="card"><h3>The app frame</h3><p>Sidebar with role-aware navigation and badges, eight colour themes and a phone layout.</p></div>
+<div class="card"><h3>Tables and cards</h3><p>Tables with sort, filter and row-click; number, bar, donut, trend, time-series and column cards with hover details.</p></div>
+<div class="card"><h3>An editable dashboard</h3><p>A catalog of cards users add, size, drag and configure, with layouts saved per account.</p></div>
+<div class="card"><h3>Accounts and security</h3><p>Admin, standard and guest roles, sessions, lockout, LAN-only, two-factor codes, re-authentication, an audit log and a Security page.</p></div>
+<div class="card"><h3>Settings and notifications</h3><p>Settings with secret redaction, webhook and e-mail notifications, a Home Assistant status URL, CSV downloads and exports.</p></div>
+<div class="card"><h3>System pages</h3><p>System, Log and About pages, silent desktop updates and a screenshot-based release gate.</p></div>
+<div class="card"><h3>Deployment</h3><p>A Pi installer that sits beside your other apps, a Caddy site block, a verified release package and CI.</p></div>
+<div class="card"><h3>A glossary</h3><p>Definitions on hover and click for the terms your pages use.</p></div>
+<div class="card"><h3>Python too</h3><p>A FastAPI adapter that speaks the same contract, for apps with a Python backend.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>One contract, two shells</h2>
+    <p class="lede">A page calls <code>window.api.notes.save(…)</code>. The same handler answers it whether the app runs as a website on a Pi or as a Windows desktop app.</p>
+    <div class="grid g2">
+<div class="card"><h3>The contract</h3><p><code>bridge-shape.js</code> lists every channel and event. A test fails if a channel is listed but not served, served but not listed, or sent but not listened for.</p></div>
+<div class="card"><h3>The core</h3><p><code>createCore</code> gives you <code>node:sqlite</code> with append-only migrations, settings, handlers, interval and daily jobs, and notifications. It never touches Electron or <code>http</code>.</p></div>
+<div class="card"><h3>The web shell</h3><p>A plain <code>node:http</code> server: sessions, roles, re-authentication, redaction, server-sent events, CSV and a status URL. Built to sit behind Caddy.</p></div>
+<div class="card"><h3>The desktop shell</h3><p>An Electron window over the same handlers through IPC, with a silent updater from GitHub Releases.</p></div>
+<div class="card"><h3>Safe by default</h3><p>LAN-only on, guests off, the password asked again for sensitive actions, and secrets blanked on the way out.</p></div>
+<div class="card"><h3>Kit stays generic</h3><p>Nothing in <code>kit/</code> knows an app's name or tables, so it can be replaced whole when a newer kit is out.</p></div>
+</div>
+<h3>Repository layout</h3>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Folder</th><th>What's in it</th></tr></thead>
+<tbody>
+<tr><td><code>kit/main</code></td><td>Core skeleton: db, settings, jobs, notify, sysmon, csv, zip</td></tr>
+<tr><td><code>kit/server</code></td><td>Web shell: security, TOTP, the HTTP server</td></tr>
+<tr><td><code>kit/electron</code></td><td>Desktop shell: window, IPC, screenshot gate, preload, updater</td></tr>
+<tr><td><code>kit/renderer</code></td><td>Themes, UI helpers and router, cards, dashboard, web bridge</td></tr>
+<tr><td><code>kit/python</code></td><td>The same contract for FastAPI</td></tr>
+<tr><td><code>app/</code></td><td>The starter app (notes plus a background job) that <code>new-app.js</code> renames</td></tr>
+<tr><td><code>server/</code></td><td>The Pi installer</td></tr>
+<tr><td><code>tools/</code></td><td><code>new-app.js</code>, <code>kit-upgrade.js</code>, <code>make-icon.js</code></td></tr>
+</tbody>
+</table>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Get started</span>
+    <h2>Start a new app</h2>
+    <div class="grid g2">
+<div>
+<h3>From the template</h3>
+<pre><code>gh repo create AxialForge/&lt;slug&gt; --template AxialForge/bracket --public --clone
+cd &lt;slug&gt;
+node tools/new-app.js --name &quot;My App&quot; --slug myapp --port 8083
+npm test
+npm run dev            # web shell on http://localhost:8083
+npm install &amp;&amp; npm start   # desktop shell</code></pre>
+<p>Add <code>--web-only</code> or <code>--desktop-only</code> to <code>new-app.js</code> if you only need one shell. Then follow <code>SETUP.md</code>.</p>
+</div>
+<div>
+<h3>Run the template itself</h3>
+<pre><code>npm test
+npm run dev    # starter app on http://localhost:8090
+node app/server/server.js --data=.devdata --set-password</code></pre>
+<p>Every extension point is explained in the <a href="https://github.com/AxialForge/bracket/blob/main/docs/GUIDE.md">Guide</a>. Deploying to a Pi behind Caddy is in the <a href="https://github.com/AxialForge/bracket/blob/main/docs/RASPBERRY-PI.md">Pi guide</a>.</p>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions</h2>
+    <details><summary>Is Bracket a framework I install from npm?</summary><p>No. Apps copy (vendor) <code>kit/</code> and replace it whole when a newer kit is out. Your code lives in <code>app/</code>.</p></details>
+<details><summary>What does it depend on?</summary><p>Nothing at runtime for the core and the web shell: <code>node:sqlite</code>, <code>node:http</code> and <code>node:crypto</code>. Electron and electron-updater are only for the desktop shell.</p></details>
+<details><summary>Can two Bracket apps run on one Pi?</summary><p>Yes. Each gets its own port, service user, cookie name and installer name, and Caddy gives each its own address.</p></details>
+<details><summary>Which apps use it?</summary><p>It was pulled out of MediaLedger and Linewatch, and new AxialForge self-hosted apps start from it.</p></details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/bracket/issues">GitHub</a>.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Bracket · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/bracket">Source code</a>
+    <a href="https://github.com/AxialForge/bracket/blob/main/docs/GUIDE.md">Guide</a>
+    <a href="https://github.com/AxialForge/bracket/blob/main/docs/RASPBERRY-PI.md">Pi guide</a>
+    <a href="https://github.com/AxialForge/bracket/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/AxialForge/bracket/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
