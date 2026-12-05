@@ -1,11 +1,10 @@
-<p align="center"><img src="docs/logo.png" width="96" alt="Bracket logo"></p>
-
 # Bracket
 
-The template and vendored kit behind AxialForge's self-hosted apps (MediaLedger, Linewatch and the
-ones to come). One core, two shells: a **web server** for a Raspberry Pi behind Caddy and an
-**Electron desktop app**, sharing the same pages, the same look, the same security model. Zero
-runtime dependencies for the core and the web server.
+<img src="docs/images/icon.png" width="96" align="right" alt="Bracket icon">
+
+Bracket is **the starter kit behind AxialForge's self-hosted apps** (MediaLedger, Linewatch and the ones to come). One core, two shells: a web server for a Raspberry Pi behind Caddy and an Electron desktop app, sharing the same pages, the same look and the same security model. Zero runtime dependencies for the core and the web server.
+
+**[Website](https://axialforge.github.io/bracket/)** · **[Download the latest version](https://github.com/AxialForge/bracket/releases/latest)** · [Releases](https://github.com/AxialForge/bracket/releases) · [Developer guide](docs/GUIDE.md)
 
 What every app built on it gets without writing it:
 
